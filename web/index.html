@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bánh Trung Thu KTTH - Trang Chủ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #8B4513 0%, #D2691E 100%);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-top {
+            background: #6B3410;
+            padding: 10px 0;
+            text-align: center;
+            color: #FFD700;
+            font-size: 14px;
+        }
+
+        .header-main {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            color: #FFD700;
+            text-decoration: none;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        nav {
+            display: flex;
+            gap: 35px;
+            align-items: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: #FFD700;
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background: white;
+            min-width: 220px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            border-radius: 10px;
+            top: 100%;
+            left: 0;
+            margin-top: 15px;
+            overflow: hidden;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .dropdown-content a {
+            color: #333;
+            padding: 15px 20px;
+            display: block;
+            border-bottom: 1px solid #f0f0f0;
+            transition: all 0.3s;
+        }
+
+        .dropdown-content a:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown-content a:hover {
+            background: #FFF9F0;
+            color: #8B4513;
+            padding-left: 25px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            padding: 8px;
+        }
+
+        .icon-btn:hover {
+            color: #FFD700;
+            transform: scale(1.1);
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            background: #ff4444;
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .btn-order {
+            background: #FFD700;
+            color: #8B4513;
+            padding: 12px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .btn-order:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255,215,0,0.4);
+            background: #FFC700;
+        }
+
+        /* Banner */
+        .banner {
+            background: linear-gradient(135deg, #FF6B6B 0%, #FFD93D 50%, #6BCB77 100%);
+            height: 550px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="30" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: 100px 100px;
+            animation: float 20s linear infinite;
+        }
+
+        @keyframes float {
+            from { transform: translateY(0); }
+            to { transform: translateY(-100px); }
+        }
+
+        .banner-content {
+            text-align: center;
+            color: white;
+            z-index: 1;
+        }
+
+        .banner-content h1 {
+            font-size: 64px;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            font-weight: 700;
+        }
+
+        .banner-content p {
+            font-size: 26px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+
+        /* Section */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 42px;
+            color: #8B4513;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 50px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #FFD700, #FFA500);
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-image {
+            background: linear-gradient(135deg, #FFFFFF, #FFF8F0);
+            height: 500px;
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #D2691E;
+            font-size: 18px;
+            box-shadow: 0 15px 50px rgba(139,69,19,0.15);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(210,105,30,0.1);
+        }
+
+        .about-image::before {
+            content: '🥮';
+            position: absolute;
+            font-size: 200px;
+            opacity: 0.05;
+            animation: rotate 30s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .about-text h3 {
+            color: #8B4513;
+            font-size: 32px;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        .about-text p {
+            line-height: 1.9;
+            color: #555;
+            margin-bottom: 18px;
+            font-size: 16px;
+        }
+
+        /* Product Section */
+        .product-showcase {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .product-item {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .product-item:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 15px 40px rgba(139,69,19,0.2);
+        }
+
+        .product-image-container {
+            background: linear-gradient(135deg, #FFF8DC, #FFEFD5);
+            height: 320px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image-container::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, transparent 40%, rgba(139,69,19,0.05) 100%);
+        }
+
+        .product-image-placeholder {
+            font-size: 80px;
+            z-index: 1;
+        }
+
+        .product-info {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .product-info h4 {
+            color: #8B4513;
+            font-size: 20px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .product-info p {
+            color: #999;
+            font-size: 14px;
+        }
+
+        .btn-view-all {
+            display: block;
+            width: fit-content;
+            margin: 0 auto;
+            padding: 18px 60px;
+            background: linear-gradient(135deg, #8B4513, #D2691E);
+            color: white;
+            text-decoration: none;
+            border-radius: 35px;
+            font-weight: bold;
+            font-size: 18px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(139,69,19,0.3);
+        }
+
+        .btn-view-all:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(139,69,19,0.4);
+        }
+
+        /* Order Section */
+        .order-section {
+            background: linear-gradient(135deg, #FFF4E6 0%, #FFE4B5 100%);
+        }
+
+        .order-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .order-box {
+            background: white;
+            padding: 45px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .order-box h3 {
+            color: #8B4513;
+            font-size: 26px;
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #8B4513;
+            box-shadow: 0 0 0 3px rgba(139,69,19,0.1);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #8B4513, #D2691E);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(139,69,19,0.3);
+        }
+
+        .contact-info {
+            text-align: center;
+        }
+
+        .contact-info p {
+            margin: 18px 0;
+            font-size: 16px;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .contact-info strong {
+            color: #8B4513;
+            font-size: 19px;
+        }
+
+        .contact-highlight {
+            background: #FFF9F0;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 4px solid #FFD700;
+        }
+
+        /* Reviews Section */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px;
+        }
+
+        .review-card {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+
+        .review-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.12);
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .review-avatar {
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, #8B4513, #D2691E);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin-right: 15px;
+            font-size: 18px;
+        }
+
+        .review-name {
+            font-weight: 700;
+            color: #8B4513;
+            font-size: 17px;
+        }
+
+        .review-stars {
+            color: #FFD700;
+            margin: 12px 0;
+            font-size: 18px;
+        }
+
+        .review-text {
+            color: #666;
+            line-height: 1.8;
+            font-style: italic;
+            font-size: 15px;
+        }
+
+        /* Commitment Section */
+        .commitment-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 35px;
+        }
+
+        .commitment-item {
+            text-align: center;
+            padding: 35px 20px;
+            background: white;
+            border-radius: 15px;
+            transition: all 0.3s;
+        }
+
+        .commitment-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .commitment-icon {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, #8B4513, #D2691E);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: white;
+            font-size: 40px;
+            box-shadow: 0 5px 20px rgba(139,69,19,0.3);
+        }
+
+        .commitment-item h4 {
+            color: #8B4513;
+            margin-bottom: 12px;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .commitment-item p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c1810;
+            color: white;
+            padding: 70px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-section h4 {
+            color: #FFD700;
+            margin-bottom: 25px;
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 15px;
+        }
+
+        .footer-section a:hover {
+            color: #FFD700;
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 35px;
+            border-top: 1px solid #444;
+            color: #999;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            background: #444;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 18px;
+        }
+
+        .social-links a:hover {
+            background: #FFD700;
+            color: #2c1810;
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-top">
+            🎁 Ưu đãi đặc biệt mùa Trung Thu - Giảm giá lên đến 30% cho đơn hàng từ 500.000đ
+        </div>
+        <div class="header-main">
+            <a href="#" class="logo">KTTH</a>
+            <nav>
+                <a href="#">Trang chủ</a>
+                <div class="dropdown">
+                    <a href="#">Sản phẩm ▾</a>
+                    <div class="dropdown-content">
+                        <a href="#">Bánh Trung Thu</a>
+                        <a href="#">Hộp Quà Tết</a>
+                        <a href="#">Phụ Kiện</a>
+                    </div>
+                </div>
+                <a href="#">Giỏ hàng</a>
+                <a href="#">Hộp quà Tết</a>
+                <a href="#order" class="btn-order">Đặt hàng ngay</a>
+            </nav>
+            <div class="header-actions">
+                <button class="icon-btn" title="Đăng nhập/Đăng ký">
+                    👤
+                </button>
+                <button class="icon-btn" title="Thông báo">
+                    🔔
+                    <span class="notification-badge">3</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Banner -->
+    <section class="banner">
+        <div class="banner-content">
+            <h1>Trung Thu Đoàn Viên</h1>
+            <p>Bánh Trung Thu Truyền Thống - Hương Vị Thuần Khiết</p>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" style="background: linear-gradient(180deg, #FFF9F0 0%, #FFE8CC 50%, #FFF4E6 100%); padding: 100px 0;">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2 style="font-size: 48px; color: #8B4513; margin-bottom: 25px; font-weight: 700; line-height: 1.3;">
+                        Quà tặng của những<br>
+                        <span style="color: #D2691E;">Doanh nghiệp hàng đầu</span>
+                    </h2>
+                    <p style="font-size: 17px; line-height: 2; color: #555; margin-bottom: 25px;">
+                        Trong suốt hơn 20 năm qua, Bánh Trung thu KTTH luôn là món quà được các doanh nghiệp hàng đầu tin tưởng lựa chọn, để gửi gắm tâm ý đến khách hàng, đối tác và nhân viên mỗi mùa Tết Trung Thu tri ân.
+                    </p>
+                    <p style="font-size: 17px; line-height: 2; color: #555; margin-bottom: 25px;">
+                        Sản phẩm của KTTH là sự giao thoa sáng tạo giữa nét truyền thống và văn hóa Việt Nam, với những đột phá trong hương vị, mẫu mã nhưng vẫn phù hợp với xu hướng thưởng thức của người Việt.
+                    </p>
+                    <p style="font-size: 17px; line-height: 2; color: #555;">
+                        Mùa trăng 2025, KTTH ra mắt bộ sưu tập đặc biệt, gói ghém sự tỉ mẩn, tinh túy, bồi đắp thêm những cách tân của thời đại, tạo nên những mẫu hộp bánh với những tâm tình, thành ý được vẹn tròn gửi trao.
+                    </p>
+                </div>
+                <div class="about-image">
+                    <span style="z-index: 2; font-size: 16px; color: #8B4513;">📸 Hình ảnh sản phẩm cao cấp</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feature Section -->
+    <section class="section" style="background: linear-gradient(180deg, #F8E8D8 0%, #FFF4E6 100%); padding: 100px 0;">
+        <div class="container">
+            <div class="about-content" style="flex-direction: row-reverse;">
+                <div class="about-text">
+                    <h2 style="font-size: 48px; color: #8B4513; margin-bottom: 25px; font-weight: 700; line-height: 1.3;">
+                        Khi hoa nở,<br>
+                        <span style="color: #D2691E;">Thịnh vượng đến</span>
+                    </h2>
+                    <p style="font-size: 17px; line-height: 2; color: #555; margin-bottom: 25px;">
+                        Lấy cảm hứng từ năm loài hoa đầy ý nghĩa: sen thanh khiết, mẫu đơn phú quý, cúc đại kiên cường, lan quân tử thanh tao, và đào xuân tươi mới, bộ sưu tập KTTH 2025 không chỉ mang đến vẻ đẹp hình thức mà còn gửi gắm một thông điệp sâu sắc.
+                    </p>
+                    <p style="font-size: 17px; line-height: 2; color: #555; margin-bottom: 25px;">
+                        Mỗi loài hoa tượng trưng cho một lời chúc thịnh vượng, may mắn và sự thành công – đó cũng chính là tâm huyết mà KTTH muốn dành tặng tới khách hàng, đối tác và những mối quan hệ lâu dài trong hành trình phát triển.
+                    </p>
+                    <p style="font-size: 17px; line-height: 2; color: #555;">
+                        Đây không chỉ là món quà, mà là một lời tri ân đầy tinh tế, thể hiện sự trân trọng và khát khao phát triển vững bền.
+                    </p>
+                </div>
+                <div class="about-image">
+                    <span style="z-index: 2; font-size: 16px; color: #8B4513;">🌸 Hình ảnh hoa sen, mẫu đơn...</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mooncake Section -->
+    <section class="section" style="background: #FFF9F0;">
+        <div class="container">
+            <h2 class="section-title">Bánh Trung Thu</h2>
+            <p class="section-subtitle">Khám phá bộ sưu tập bánh trung thu truyền thống và hiện đại</p>
+            <div class="product-showcase">
+                <div class="product-item">
+                    <div class="product-image-container">
+                        <div class="product-image-placeholder">🥮</div>
+                    </div>
+                    <div class="product-info">
+                        <h4>Bánh Dẻo Truyền Thống</h4>
+                        <p>Hương vị cổ điển, đậm đà</p>
+                    </div>
+                </div>
+                <div class="product-item">
+                    <div class="product-image-container">
+                        <div class="product-image-placeholder">🥮</div>
+                    </div>
+                    <div class="product-info">
+                        <h4>Bánh Nướng Thập Cẩm</h4>
+                        <p>Kết hợp nhiều loại nhân thơm ngon</p>
+                    </div>
+                </div>
+                <div class="product-item">
+                    <div class="product-image-container">
+                        <div class="product-image-placeholder">🥮</div>
+                    </div>
+                    <div class="product-info">
+                        <h4>Bánh Dẻo Sầu Riêng</h4>
+                        <p>Vị sầu riêng đặc biệt hấp dẫn</p>
+                    </div>
+                </div>
+            </div>
+            <a href="#" class="btn-view-all">Xem tất cả sản phẩm</a>
+        </div>
+    </section>
+
+    <!-- Gift Box Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Hộp Quà Tết</h2>
+            <p class="section-subtitle">Quà tặng ý nghĩa cho người thân và đối tác</p>
+            <div class="product-showcase">
+                <div class="product-item">
+                    <div class="product-image-container">
+                        <div class="product-image-placeholder">🎁</div>
+                    </div>
+                    <div class="product-info">
+                        <h4>Hộp Quà Cao Cấp</h4>
+                        <p>Thiết kế sang trọng, đẳng cấp</p>
+                    </div>
+                </div>
+                <div class="product-item">
+                    <div class="product-image-container">
+                        <div class="product-image-placeholder">🎁</div>
+                    </div>
+                    <div class="product-info">
+                        <h4>Hộp Quà Truyền Thống</h4>
+                        <p>Giữ gìn nét đẹp văn hóa Việt</p>
+                    </div>
+                </div>
+                <div class="product-item">
+                    <div class="product-image-container">
+                        <div class="product-image-placeholder">🎁</div>
+                    </div>
+                    <div class="product-info">
+                        <h4>Hộp Quà Premium</h4>
+                        <p>Lựa chọn hoàn hảo cho doanh nghiệp</p>
+                    </div>
+                </div>
+            </div>
+            <a href="#" class="btn-view-all">Xem tất cả sản phẩm</a>
+        </div>
+    </section>
+
+    <!-- Accessories Section -->
+    <section class="section" style="background: #FFF9F0;">
+        <div class="container">
+            <h2 class="section-title">Phụ Kiện Trung Thu</h2>
+            <p class="section-subtitle">Hoàn thiện món quà của bạn với các phụ kiện độc đáo</p>
+            <div class="product-showcase">
+                <div class="product-item">
+                    <div class="product-image-container">
+                        <div class="product-image-placeholder">👜</div>
+                    </div>
+                    <div class="product-info">
+                        <h4>Túi Đựng Bánh Cao Cấp</h4>
+                        <p>Chất liệu bền đẹp, sang trọng</p>
+                    </div>
+                </div>
+                <div class="product-item">
+                    <div class="product-image-container">
+                        <div class="product-image-placeholder">🏮</div>
+                    </div>
+                    <div class="product-info">
+                        <h4>Lồng Đèn Trung Thu</h4>
+                        <p>Mang không khí lễ hội về nhà</p>
+                    </div>
+                </div>
+                <div class="product-item">
+                    <div class="product-image-container">
+                        <div class="product-image-placeholder">💌</div>
+                    </div>
+                    <div class="product-info">
+                        <h4>Thiệp Chúc Mừng</h4>
+                        <p>Gửi gắm lời chúc ý nghĩa</p>
+                    </div>
+                </div>
+            </div>
+            <a href="#" class="btn-view-all">Xem tất cả sản phẩm</a>
+        </div>
+    </section>
+
+    <!-- Order Section -->
+    <section class="section order-section" id="order">
+        <div class="container">
+            <h2 class="section-title">Đặt Hàng Ngay</h2>
+            <p class="section-subtitle">Chọn phương thức phù hợp với bạn</p>
+            <div class="order-container">
+                <!-- Khách hàng lẻ -->
+                <div class="order-box">
+                    <h3>👤 Dành Cho Khách Hàng Lẻ</h3>
+                    <form id="registerForm">
+                        <div class="form-group">
+                            <label>Họ và tên *</label>
+                            <input type="text" name="fullname" required placeholder="Nhập họ và tên của bạn">
+                        </div>
+                        <div class="form-group">
+                            <label>Email *</label>
+                            <input type="email" name="email" required placeholder="example@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Số điện thoại *</label>
+                            <input type="tel" name="phone" required placeholder="0123 456 789">
+                        </div>
+                        <div class="form-group">
+                            <label>Mật khẩu *</label>
+                            <input type="password" name="password" required placeholder="Tối thiểu 6 ký tự">
+                        </div>
+                        <div class="form-group">
+                            <label>Địa chỉ</label>
+                            <input type="text" name="address" placeholder="Địa chỉ giao hàng">
+                        </div>
+                        <button type="submit" class="btn-submit">Đăng Ký Ngay</button>
+                    </form>
+                </div>
+
+                <!-- Khách hàng doanh nghiệp -->
+                <div class="order-box">
+                    <h3>🏢 Dành Cho Doanh Nghiệp</h3>
+                    <div class="contact-info">
+                        <p>Quý khách là doanh nghiệp muốn đặt hàng số lượng lớn?</p>
+                        <p style="margin-bottom: 30px;">Vui lòng liên hệ với chúng tôi qua:</p>
+                        <div class="contact-highlight">
+                            <p><strong>📞 Hotline:</strong> 1900 xxxx</p>
+                        </div>
+                        <div class="contact-highlight">
+                            <p><strong>☎️ SĐT:</strong> 0123 456 789</p>
+                        </div>
+                        <div class="contact-highlight">
+                            <p><strong>💬 Zalo:</strong> 0123 456 789</p>
+                        </div>
+                        <div class="contact-highlight">
+                            <p><strong>✉️ Email:</strong> contact@ktth.vn</p>
+                        </div>
+                        <p style="margin-top: 30px; font-size: 14px; color: #999; line-height: 1.8;">
+                            Chúng tôi cam kết mang đến giá tốt nhất, chính sách ưu đãi hấp dẫn và dịch vụ chuyên nghiệp cho mọi đơn hàng doanh nghiệp
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Khách Hàng Nói Gì Về Chúng Tôi</h2>
+            <p class="section-subtitle">Hàng nghìn đánh giá 5 sao từ khách hàng toàn quốc</p>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">NV</div>
+                        <div>
+                            <div class="review-name">Nguyễn Văn A</div>
+                            <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                        </div>
+                    </div>
+                    <p class="review-text">"Bánh rất ngon, đúng vị truyền thống. Gia đình tôi đã đặt mua nhiều năm liền và không bao giờ thất vọng!"</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">LTH</div>
+                        <div>
+                            <div class="review-name">Lê Thị B</div>
+                            <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                        </div>
+                    </div>
+                    <p class="review-text">"Dịch vụ giao hàng rất nhanh, bánh được đóng gói cẩn thận. Chất lượng tuyệt vời, sẽ giới thiệu cho bạn bè!"</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">PTM</div>
+                        <div>
+                            <div class="review-name">Phạm Thanh C</div>
+                            <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                        </div>
+                    </div>
+                    <p class="review-text">"Hộp quà đẹp, sang trọng, rất phù hợp để biếu tặng đối tác. Giá cả hợp lý, chất lượng đảm bảo!"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Commitment Section -->
+    <section class="section" style="background: #FFF9F0;">
+        <div class="container">
+            <h2 class="section-title">Cam Kết Của Chúng Tôi</h2>
+            <p class="section-subtitle">Những giá trị cốt lõi mà chúng tôi mang đến</p>
+            <div class="commitment-grid">
+                <div class="commitment-item">
+                    <div class="commitment-icon">✓</div>
+                    <h4>100% Nguyên Liệu Tự Nhiên</h4>
+                    <p>Cam kết sử dụng nguyên liệu sạch, không chất bảo quản, đảm bảo an toàn sức khỏe</p>
+                </div>
+                <div class="commitment-item">
+                    <div class="commitment-icon">🚚</div>
+                    <h4>Giao Hàng Toàn Quốc</h4>
+                    <p>Giao hàng nhanh chóng, đúng hẹn, đóng gói cẩn thận đến tận tay khách hàng</p>
+                </div>
+                <div class="commitment-item">
+                    <div class="commitment-icon">🎁</div>
+                    <h4>Đổi Trả Linh Hoạt</h4>
+                    <p>Chính sách đổi trả trong vòng 7 ngày nếu sản phẩm có lỗi từ nhà sản xuất</p>
+                </div>
+                <div class="commitment-item">
+                    <div class="commitment-icon">💯</div>
+                    <h4>Uy Tín Hàng Đầu</h4>
+                    <p>Hơn 20 năm kinh nghiệm, phục vụ hàng triệu khách hàng trên toàn quốc</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>VỀ CHÚNG TÔI</h4>
+                    <p style="color: #ccc; line-height: 1.8; margin-bottom: 20px;">
+                        KTTH - Thương hiệu bánh trung thu uy tín với hơn 20 năm kinh nghiệm. Chúng tôi tự hào mang đến những sản phẩm chất lượng cao, giữ trọn hương vị truyền thống.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" title="Facebook">f</a>
+                        <a href="#" title="Instagram">📷</a>
+                        <a href="#" title="YouTube">▶</a>
+                        <a href="#" title="Zalo">Z</a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>LIÊN KẾT NHANH</h4>
+                    <ul>
+                        <li><a href="#">Trang chủ</a></li>
+                        <li><a href="#">Giới thiệu</a></li>
+                        <li><a href="#">Bánh trung thu</a></li>
+                        <li><a href="#">Hộp quà tết</a></li>
+                        <li><a href="#">Phụ kiện</a></li>
+                        <li><a href="#">Tin tức</a></li>
+                        <li><a href="#">Liên hệ</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>CHÍNH SÁCH</h4>
+                    <ul>
+                        <li><a href="#">Chính sách bảo mật</a></li>
+                        <li><a href="#">Điều khoản sử dụng</a></li>
+                        <li><a href="#">Chính sách vận chuyển</a></li>
+                        <li><a href="#">Chính sách đổi trả</a></li>
+                        <li><a href="#">Hướng dẫn thanh toán</a></li>
+                        <li><a href="#">Chính sách bảo hành</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>THÔNG TIN LIÊN HỆ</h4>
+                    <ul style="list-style: none;">
+                        <li style="margin-bottom: 15px;">
+                            <strong>📍 Địa chỉ:</strong><br>
+                            <span style="color: #ccc;">123 Đường ABC, Quận XYZ, TP. Hà Nội</span>
+                        </li>
+                        <li style="margin-bottom: 15px;">
+                            <strong>📞 Hotline:</strong><br>
+                            <span style="color: #ccc;">1900 xxxx</span>
+                        </li>
+                        <li style="margin-bottom: 15px;">
+                            <strong>📧 Email:</strong><br>
+                            <span style="color: #ccc;">contact@ktth.vn</span>
+                        </li>
+                        <li>
+                            <strong>⏰ Giờ làm việc:</strong><br>
+                            <span style="color: #ccc;">8:00 - 22:00 (Tất cả các ngày)</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p style="font-size: 15px;">&copy; 2025 KTTH - Bánh Trung Thu Truyền Thống. All rights reserved.</p>
+                <p style="margin-top: 10px; font-size: 13px;">
+                    Giấy phép kinh doanh số: 0123456789 do Sở KH & ĐT TP. Hà Nội cấp ngày 01/01/2005
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Xử lý form đăng ký
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Hiển thị thông báo thành công
+            alert('✅ Đăng ký thành công!\n\nBạn có muốn đăng nhập ngay không?');
+            
+            // Hỏi người dùng có muốn đăng nhập ngay không
+            if (confirm('Chuyển đến trang đăng nhập?')) {
+                // window.location.href = 'login.jsp';
+                alert('Sẽ chuyển hướng đến trang login.jsp');
+            }
+        });
+
+        // Smooth scroll cho anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Hiệu ứng scroll cho header
+        let lastScroll = 0;
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 100) {
+                header.style.boxShadow = '0 4px 20px rgba(0,0,0,0.15)';
+            } else {
+                header.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+            }
+            
+            lastScroll = currentScroll;
+        });
+
+        // Hiệu ứng khi click vào product item
+        document.querySelectorAll('.product-item').forEach(item => {
+            item.addEventListener('click', function() {
+                alert('Chuyển đến trang chi tiết sản phẩm');
+                // window.location.href = 'product-detail.jsp?id=xxx';
+            });
+        });
+    </script>
+</body>
+</html>

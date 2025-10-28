@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project-private xmlns="http://www.netbeans.org/ns/project-private/1">
+    <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
+    <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
+        <group>
+            <file>file:/D:/HTML/BanDoTrungThu/web/images/baner5.png</file>
+            <file>file:/D:/HTML/BanDoTrungThu/web/index.jsp</file>
+            <file>file:/D:/HTML/BanDoTrungThu/web/css/style.css</file>
+            <file>file:/D:/HTML/BanDoTrungThu/web/cart.jsp</file>
+            <file>file:/D:/HTML/BanDoTrungThu/web/checkout.jsp</file>
+            <file>file:/D:/HTML/BanDoTrungThu/src/java/Controller/RegisterServlet.java</file>
+            <file>file:/D:/HTML/BanDoTrungThu/web/images/gioithieu1.jpg</file>
+            <file>file:/D:/HTML/BanDoTrungThu/src/java/Dao/CartDAO.java</file>
+            <file>file:/D:/HTML/BanDoTrungThu/web/images/logo.png</file>
+            <file>file:/D:/HTML/BanDoTrungThu/src/java/Controller/LoginServlet.java</file>
+            <file>file:/D:/HTML/BanDoTrungThu/src/java/Dao/ProductDAO.java</file>
+            <file>file:/D:/HTML/BanDoTrungThu/web/products.jsp</file>
+            <file>file:/D:/HTML/BanDoTrungThu/src/java/Controller/CheckLoginServlet.java</file>
+            <file>file:/D:/HTML/BanDoTrungThu/src/java/Model/Cart.java</file>
+            <file>file:/D:/HTML/BanDoTrungThu/web/images/banhmochikhoaimon.png</file>
+            <file>file:/D:/HTML/BanDoTrungThu/src/java/Controller/UpdateCheckoutQuantityServlet.java</file>
+            <file>file:/D:/HTML/BanDoTrungThu/web/register.jsp</file>
+            <file>file:/D:/HTML/BanDoTrungThu/web/images/baner1.png</file>
+            <file>file:/D:/HTML/BanDoTrungThu/web/images/gioithieu2.jpg</file>
+            <file>file:/D:/HTML/BanDoTrungThu/src/java/Controller/CartServlet.java</file>
+            <file>file:/D:/HTML/BanDoTrungThu/web/index.html</file>
+            <file>file:/D:/HTML/BanDoTrungThu/web/login.jsp</file>
+            <file>file:/D:/HTML/BanDoTrungThu/src/java/Model/CartItem.java</file>
+        </group>
+    </open-files>
+</project-private>
